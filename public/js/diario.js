@@ -119,7 +119,7 @@ function renderizarErroHistoricoDiario() {
   - data de registro;
   - botão para excluir.
 */
-function renderizarHistoricoDiario(listaRegistros) {
+function renderizarHistoricoDiario(listaRegistros, exibirMensagemAtualizacao) {
   const historicoLista = document.getElementById("historico_lista");
 
   if (!historicoLista) {
@@ -168,7 +168,11 @@ function renderizarHistoricoDiario(listaRegistros) {
     historicoLista.appendChild(item);
   });
 
-  atualizarStatusDiario("Histórico atualizado com sucesso.");
+  if (exibirMensagemAtualizacao) {
+    atualizarStatusDiario("Histórico atualizado com sucesso.");
+  } else {
+    atualizarStatusDiario("");
+  }
 }
 
 /*
@@ -197,8 +201,12 @@ function verificarSessaoUsuario() {
   Requisição assíncrona para carregar histórico do usuário logado.
   Endpoint usado: GET /diario/listar
 */
-function carregarHistoricoDiario() {
-  atualizarStatusDiario("Carregando histórico...");
+function carregarHistoricoDiario(exibirMensagemAtualizacao) {
+  if (exibirMensagemAtualizacao) {
+    atualizarStatusDiario("Carregando histórico...");
+  } else {
+    atualizarStatusDiario("");
+  }
 
   fetch("/diario/listar", {
     method: "GET",
@@ -225,7 +233,7 @@ function carregarHistoricoDiario() {
         return;
       }
 
-      renderizarHistoricoDiario(listaRegistros);
+      renderizarHistoricoDiario(listaRegistros, Boolean(exibirMensagemAtualizacao));
     })
     .catch(function (erro) {
       console.log("Erro ao carregar histórico do diário:", erro);
@@ -305,7 +313,7 @@ function publicarReflexao() {
       tituloInput.value = "";
       conteudoInput.value = "";
       atualizarStatusDiario("Reflexão publicada com sucesso.");
-      carregarHistoricoDiario();
+      carregarHistoricoDiario(true);
     })
     .catch(function (erro) {
       console.log("Erro ao publicar reflexão:", erro);
@@ -384,6 +392,7 @@ function excluirReflexaoDiario(idDiario, itemHistorico, botaoExcluir) {
       const historicoLista = document.getElementById("historico_lista");
       if (historicoLista && historicoLista.children.length === 0) {
         renderizarHistoricoDiario([]);
+        atualizarStatusDiario("Reflexão excluída com sucesso.");
       } else {
         atualizarStatusDiario("Reflexão excluída com sucesso.");
       }
@@ -425,7 +434,7 @@ function inicializarPaginaDiario() {
 
       sessaoDiarioValidada = true;
       exibirConteudoDiario();
-      carregarHistoricoDiario();
+      carregarHistoricoDiario(false);
     })
     .catch(function (erro) {
       console.log("Erro ao validar sessão:", erro);

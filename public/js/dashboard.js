@@ -448,7 +448,9 @@ function tentarInicializarGraficoDashboard() {
 
   if (graficoCorrentesCriado && graficoProgressoCriado) {
     graficoDashboardInicializado = true;
-    atualizarStatusDashboard("Métricas calculadas com as respostas registradas nas perguntas ativas.");
+    atualizarStatusDashboard(
+      "Métricas calculadas com base nas respostas das perguntas ativas e nas reflexões registradas no Diário."
+    );
   } else {
     chartDisponivelDashboard = false;
     atualizarStatusDashboard("Métricas carregadas, mas o gráfico está indisponível no momento.");
