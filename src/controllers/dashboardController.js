@@ -18,6 +18,7 @@ async function buscarMetricas(req, res) {
       dashboardModel.buscarTotalParticipantesConcluintes(),
       dashboardModel.buscarProgressoRespostasPorPerguntaAtiva(),
       dashboardModel.buscarDistribuicaoCorrentesPorPerguntaAtiva(),
+      dashboardModel.buscarTotalReflexoesDiario(),
     ]);
 
     // Normaliza os dados para números e arrays.
@@ -27,12 +28,14 @@ async function buscarMetricas(req, res) {
     const totalConcluintes = Number(resultados[3]?.[0]?.totalConcluintes) || 0;
     const progressoPorPergunta = resultados[4] || [];
     const distribuicaoCorrentesPorPergunta = resultados[5] || [];
+    const totalReflexoesDiario = Number(resultados[6]?.[0]?.totalReflexoesDiario) || 0;
 
     // Retorna payload pronto para renderização no front-end.
     return res.status(200).json({
       totalRespostas: totalRespostas,
       totalParticipantes: totalParticipantes,
       totalConcluintes: totalConcluintes,
+      totalReflexoesDiario: totalReflexoesDiario,
       progressoPorPergunta: progressoPorPergunta,
       distribuicaoPorCorrente: distribuicaoPorCorrente,
       distribuicaoCorrentesPorPergunta: distribuicaoCorrentesPorPergunta,

@@ -81,21 +81,21 @@ function normalizarCorrenteDashboard(corrente) {
   Preenche o bloco-resumo com métricas principais.
   Esse resumo ajuda na leitura mesmo quando o gráfico estiver indisponível.
 */
-function atualizarResumoDashboard(totalTexto, participantesTexto, concluintesTexto, correnteTexto, avisoAmostra, exibir) {
+function atualizarResumoDashboard(totalTexto, participantesTexto, reflexoesDiarioTexto, correnteTexto, avisoAmostra, exibir) {
   const resumo = document.getElementById("resumo_metricas_dashboard");
   const total = document.getElementById("total_respostas_dashboard");
   const participantes = document.getElementById("total_participantes_dashboard");
-  const concluintes = document.getElementById("total_concluintes_dashboard");
+  const reflexoesDiario = document.getElementById("total_reflexoes_diario_dashboard");
   const lider = document.getElementById("corrente_lider_dashboard");
   const aviso = document.getElementById("aviso_amostra_dashboard");
 
-  if (!resumo || !total || !participantes || !concluintes || !lider || !aviso) {
+  if (!resumo || !total || !participantes || !reflexoesDiario || !lider || !aviso) {
     return;
   }
 
   total.textContent = totalTexto;
   participantes.textContent = participantesTexto;
-  concluintes.textContent = concluintesTexto;
+  reflexoesDiario.textContent = reflexoesDiarioTexto;
   lider.textContent = correnteTexto;
   aviso.textContent = avisoAmostra || "";
   resumo.style.display = exibir ? "grid" : "none";
@@ -488,6 +488,7 @@ function carregarMetricasDashboard() {
           totalRespostas: 0,
           totalParticipantes: 0,
           totalConcluintes: 0,
+          totalReflexoesDiario: 0,
           distribuicaoPorCorrente: [],
           progressoPorPergunta: [],
           distribuicaoCorrentesPorPergunta: [],
@@ -514,7 +515,7 @@ function carregarMetricasDashboard() {
         : [];
       const totalRespostas = Number(metricas.totalRespostas) || 0;
       const totalParticipantes = Number(metricas.totalParticipantes) || 0;
-      const totalConcluintes = Number(metricas.totalConcluintes) || 0;
+      const totalReflexoesDiario = Number(metricas.totalReflexoesDiario) || 0;
       const correnteLider = calcularCorrenteLiderDashboard(distribuicaoPorCorrente);
       const avisoAmostra = obterAvisoAmostraDashboard(totalParticipantes);
 
@@ -525,7 +526,7 @@ function carregarMetricasDashboard() {
       atualizarResumoDashboard(
         String(totalRespostas),
         String(totalParticipantes),
-        String(totalConcluintes),
+        String(totalReflexoesDiario),
         correnteLider,
         avisoAmostra,
         true

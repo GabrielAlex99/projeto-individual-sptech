@@ -134,11 +134,25 @@ function buscarDistribuicaoCorrentesPorPerguntaAtiva() {
     return database.executar(instrucaoSql);
 }
 
+function buscarTotalReflexoesDiario() {
+    console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarTotalReflexoesDiario()");
+
+    // Query de banco para contar registros existentes no diário.
+    const instrucaoSql = `
+        SELECT COUNT(*) AS totalReflexoesDiario
+        FROM diario;
+    `;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarRespostasPorCorrente,
     buscarTotalRespostasAtivas,
     buscarTotalParticipantesAtivos,
     buscarTotalParticipantesConcluintes,
     buscarProgressoRespostasPorPerguntaAtiva,
-    buscarDistribuicaoCorrentesPorPerguntaAtiva
+    buscarDistribuicaoCorrentesPorPerguntaAtiva,
+    buscarTotalReflexoesDiario
 };
