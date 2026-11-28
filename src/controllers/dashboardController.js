@@ -8,6 +8,7 @@
 const dashboardModel = require("../models/dashboardModel");
 
 // Fluxo assíncrono para consolidar métricas agregadas do questionário ativo.
+// Origem/destino: recebe GET /dashboard/metricas do front e retorna JSON usado pelos KPIs e gráficos da dashboard.
 async function buscarMetricas(req, res) {
   try {
     // Executa consultas em paralelo para reduzir tempo de resposta da API.

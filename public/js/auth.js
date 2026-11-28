@@ -8,6 +8,14 @@
   4) Feedback didático de força de senha.
 */
 
+/*
+  Mapa de dados deste arquivo:
+  - Origem (usuário): campos dos formulários em login.html e cadastro.html.
+  - Trânsito (API): POST /usuarios/autenticar e POST /usuarios/cadastrar.
+  - Destino (tela): mensagens em #status_formulario_* e card de erro; redirecionamento para diário/login.
+  - Persistência local: sessionStorage com nome/email após login bem-sucedido.
+*/
+
 // Flags para bloquear múltiplos envios simultâneos.
 let loginEmAndamento = false;
 let cadastroEmAndamento = false;
@@ -348,6 +356,7 @@ function atualizarFeedbackSenhaCadastro() {
 }
 
 // Inicializa os eventos "input" para atualizar feedback em tempo real.
+// Origem/destino: eventos dos inputs de senha atualizam elementos #forca_senha_status e #confirmacao_senha_status.
 function inicializarFeedbackSenhaCadastro() {
   const senhaInput = document.getElementById("senha_input");
   const confirmacaoSenhaInput = document.getElementById("confirmacao_senha_input");

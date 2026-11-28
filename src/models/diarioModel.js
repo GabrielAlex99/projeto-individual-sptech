@@ -5,6 +5,7 @@
 
 const database = require("../database/config");
 
+// Origem/destino: listagem geral legada para cenários administrativos; lê tabela diario + usuario.
 function listar() {
     console.log("ACESSEI O DIARIO MODEL \n\n function listar()");
 
@@ -28,6 +29,7 @@ function listar() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: recebe id do usuário da sessão e retorna histórico para renderização em public/js/diario.js.
 function listarPorUsuario(idUsuario) {
     console.log("ACESSEI O DIARIO MODEL \n\n function listarPorUsuario()", idUsuario);
 
@@ -52,6 +54,7 @@ function listarPorUsuario(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Origem/destino: recebe título/conteúdo validados no controller e grava nova reflexão na tabela diario.
 function publicar(titulo, conteudo, idUsuario) {
     console.log("ACESSEI O DIARIO MODEL \n\n function publicar() para usuário", idUsuario);
 
@@ -65,6 +68,7 @@ function publicar(titulo, conteudo, idUsuario) {
     return database.executar(instrucaoSql, [titulo, conteudo, idUsuario]);
 }
 
+// Origem/destino: remove do banco a reflexão do usuário autenticado após ação de exclusão no front.
 function deletar(idDiario, idUsuario) {
     console.log("ACESSEI O DIARIO MODEL \n\n function deletar()", idDiario);
 

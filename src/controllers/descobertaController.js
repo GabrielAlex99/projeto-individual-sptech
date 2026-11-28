@@ -14,12 +14,14 @@
 const descobertaModel = require("../models/descobertaModel");
 
 // Valida IDs numéricos positivos.
+// Origem/destino: recebe IDs vindos de sessão/body e retorna boolean para proteger queries no model.
 function idValido(idRecebido) {
   const idConvertido = Number(idRecebido);
   return Number.isInteger(idConvertido) && idConvertido > 0;
 }
 
 // Converte linhas do banco em objeto de pergunta com alternativas.
+// Origem/destino: transforma resultado SQL (descobertaModel) no JSON que o front da descoberta consome.
 function montarPerguntaComAlternativas(resultado) {
   if (!resultado || resultado.length === 0) {
     return null;

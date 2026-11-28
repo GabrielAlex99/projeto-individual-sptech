@@ -13,17 +13,20 @@ const diarioModel = require("../models/diarioModel");
 const LIMITE_TITULO_DIARIO = 100;
 
 // Valida IDs numéricos positivos.
+// Origem/destino: recebe parâmetros de rota/sessão e evita chamadas SQL inválidas no diarioModel.
 function idValido(idRecebido) {
   const idConvertido = Number(idRecebido);
   return Number.isInteger(idConvertido) && idConvertido > 0;
 }
 
 // Valida se o campo recebido é texto.
+// Origem/destino: valida body JSON da API antes de publicar no banco.
 function campoTexto(valor) {
   return typeof valor === "string";
 }
 
 // Mantém compatibilidade com chamadas antigas que usam "listar".
+// Origem/destino: redireciona qualquer chamada legada para a listagem por usuário autenticado.
 function listar(req, res) {
   return listarPorUsuario(req, res);
 }

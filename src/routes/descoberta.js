@@ -7,6 +7,11 @@ const express = require("express");
 const descobertaController = require("../controllers/descobertaController");
 const autenticacao = require("../middlewares/autenticacao");
 
+/*
+  Bloco de roteamento da descoberta:
+  - origem: requisições da tela descoberta/resultado no front-end;
+  - destino: descobertaController, que consulta descobertaModel e devolve JSON/HTTP status.
+*/
 const router = express.Router();
 
 // Leitura pública da pergunta ativa (visitantes podem visualizar).
@@ -24,4 +29,5 @@ router.get("/meu-resultado", autenticacao.validarSessao, descobertaController.bu
 // Registra resposta da pergunta pendente do usuário autenticado.
 router.post("/responder", autenticacao.validarSessao, descobertaController.responderPergunta);
 
+// Exporta as rotas da descoberta para uso no app.js.
 module.exports = router;

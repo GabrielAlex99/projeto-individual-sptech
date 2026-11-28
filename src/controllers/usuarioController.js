@@ -18,21 +18,25 @@ const scryptAsync = promisify(crypto.scrypt);
 const tamanhoHash = 64;
 
 // Validação simples de formato de e-mail.
+// Origem/destino: recebe email vindo do body da rota /usuarios/* e devolve boolean para o fluxo do controller.
 function emailValido(email) {
   return typeof email === "string" && email.includes("@") && email.includes(".");
 }
 
 // Regra mínima de senha no escopo atual.
+// Origem/destino: recebe senha do formulário e retorna boolean usado antes de gravar no banco.
 function senhaValida(senha) {
   return typeof senha === "string" && senha.length >= 6;
 }
 
 // Verifica se a senha já está no formato "scrypt$...".
+// Origem/destino: lê valor de senha retornado da tabela usuario e define qual validação aplicar.
 function ehHashScrypt(valorSenha) {
   return typeof valorSenha === "string" && valorSenha.startsWith("scrypt$");
 }
 
 // Confere se o valor recebido no corpo da requisição é texto.
+// Origem/destino: usado para validar body JSON antes de enviar dados ao model.
 function campoTexto(valor) {
   return typeof valor === "string";
 }
@@ -52,6 +56,7 @@ async function gerarHashSenha(senhaEmTexto) {
 }
 
 // Compara senha digitada com hash scrypt salvo no banco.
+// Origem/destino: senha vem da tela de login, hash vem da tabela usuario; retorna true/false para autenticação.
 async function validarSenhaScrypt(senhaEmTexto, senhaSalva) {
   const partesHash = senhaSalva.split("$");
 
@@ -209,6 +214,7 @@ async function cadastrar(req, res) {
 
 // Endpoint: GET /usuarios/sessao
 // Retorna dados da sessão ativa para o front-end.
+// Origem/destino: lê req.session (servidor) e envia JSON para public/js/script.js e páginas protegidas.
 function verificarSessao(req, res) {
   if (!req.session || !req.session.usuario || !req.session.usuario.id) {
     return res.status(401).send("Sessão inválida ou expirada.");
@@ -223,6 +229,7 @@ function verificarSessao(req, res) {
 
 // Endpoint: POST /usuarios/sair
 // Encerra sessão no servidor e limpa cookie.
+// Origem/destino: requisição vem do clique "Sair" no front e o resultado atualiza estado de autenticação no navegador.
 function encerrarSessao(req, res) {
   if (!req.session) {
     return res.status(200).send("Sessão encerrada.");

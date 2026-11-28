@@ -5,6 +5,7 @@
 
 const database = require("../database/config");
 
+// Origem/destino: recebe email do controller e consulta tabela usuario para login/cadastro.
 function buscarPorEmail(email) {
   console.log("ACESSEI O USUARIO MODEL \n\n function buscarPorEmail()");
 
@@ -19,6 +20,7 @@ function buscarPorEmail(email) {
   return database.executar(instrucaoSql, [email]);
 }
 
+// Origem/destino: recebe nome/email/hash do controller e insere novo registro na tabela usuario.
 function cadastrar(nome, email, senhaHash) {
   console.log("ACESSEI O USUARIO MODEL \n\n function cadastrar()");
 
@@ -32,6 +34,7 @@ function cadastrar(nome, email, senhaHash) {
   return database.executar(instrucaoSql, [nome, email, senhaHash]);
 }
 
+// Origem/destino: recebe id/hash do controller e atualiza senha na tabela usuario (migração de segurança).
 function atualizarSenhaHash(idUsuario, senhaHash) {
   console.log("ACESSEI O USUARIO MODEL \n\n function atualizarSenhaHash()");
 

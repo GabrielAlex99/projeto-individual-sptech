@@ -8,6 +8,13 @@
   4) Publicação e exclusão.
 */
 
+/*
+  Mapa de dados deste arquivo:
+  - Origem (API): GET /usuarios/sessao, GET /diario/listar, POST /diario/publicar, DELETE /diario/deletar/:id.
+  - Origem (usuário): preenchimento do formulário, clique em publicar, expandir item e excluir reflexão.
+  - Destino (tela): #status_diario, #historico_lista, campos de formulário e bloqueio/liberação de botões.
+*/
+
 // Indica se a sessão já foi validada para liberar ações na tela.
 let sessaoDiarioValidada = false;
 const LIMITE_TITULO_DIARIO = 100;
@@ -27,6 +34,7 @@ function formatarDataDiario(dataRegistro) {
 }
 
 // Atualiza o texto de status principal da página de diário.
+// Origem/destino: mensagens do fluxo (sessão, sucesso, erro) são escritas em #status_diario.
 function atualizarStatusDiario(mensagem) {
   const statusDiario = document.getElementById("status_diario");
 
@@ -55,6 +63,7 @@ function criarBotaoExcluirReflexao(registro, itemHistorico) {
 }
 
 // Oculta o conteúdo principal do diário enquanto sessão não está pronta.
+// Origem/destino: bloqueia a área #diario_conteudo e desabilita publicar até validar sessão.
 function ocultarConteudoDiario() {
   const conteudoDiario = document.getElementById("diario_conteudo");
   const botaoPublicar = document.getElementById("botao_publicar_reflexao");
@@ -69,6 +78,7 @@ function ocultarConteudoDiario() {
 }
 
 // Exibe o conteúdo principal do diário após validar sessão.
+// Origem/destino: libera interação no formulário/histórico quando /usuarios/sessao retorna válido.
 function exibirConteudoDiario() {
   const conteudoDiario = document.getElementById("diario_conteudo");
   const botaoPublicar = document.getElementById("botao_publicar_reflexao");

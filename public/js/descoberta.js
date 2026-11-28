@@ -8,7 +8,16 @@
   4) inicialização da interação de continuidade.
 */
 
+/*
+  Mapa de dados deste arquivo:
+  - Origem (API): /descoberta/pergunta-ativa, /descoberta/proxima-pergunta e /descoberta/responder.
+  - Origem (usuário): clique nas alternativas e no botão "Continuar".
+  - Destino (tela): atualização de #status_descoberta, #progresso_descoberta, #enunciado_pergunta,
+    #alternativas_container e barra visual de progresso.
+*/
+
 // Atualiza mensagem de status principal da descoberta.
+// Origem/destino: recebe texto do fluxo de API/ação e escreve em #status_descoberta.
 function atualizarStatusDescoberta(mensagem) {
   const status = document.getElementById("status_descoberta");
 
@@ -18,6 +27,7 @@ function atualizarStatusDescoberta(mensagem) {
 }
 
 // Atualiza texto de progresso (ex.: pergunta X de N).
+// Origem/destino: recebe posição calculada e atualiza #progresso_descoberta.
 function atualizarProgressoDescoberta(mensagem) {
   const progresso = document.getElementById("progresso_descoberta");
 
@@ -27,6 +37,7 @@ function atualizarProgressoDescoberta(mensagem) {
 }
 
 // Atualiza barra visual de progresso com preenchimento proporcional.
+// Origem/destino: usa números do backend para alterar largura de #progresso_descoberta_preenchimento.
 function atualizarBarraProgressoDescoberta(atual, total) {
   const barra = document.getElementById("barra_progresso_descoberta");
   const preenchimento = document.getElementById("progresso_descoberta_preenchimento");
@@ -50,6 +61,7 @@ function atualizarBarraProgressoDescoberta(atual, total) {
 }
 
 // Exibe ou oculta o link para a página de resultado.
+// Origem/destino: estado de conclusão define visibilidade de #acoes_conclusao_descoberta.
 function exibirLinkResultadoDescoberta(exibir) {
   const acoesConclusao = document.getElementById("acoes_conclusao_descoberta");
 
@@ -59,6 +71,7 @@ function exibirLinkResultadoDescoberta(exibir) {
 }
 
 // Exibe ou oculta o botão de continuar para próxima pergunta.
+// Origem/destino: controla #botao_continuar_descoberta conforme etapa do questionário.
 function exibirBotaoContinuarDescoberta(exibir) {
   const botaoContinuar = document.getElementById("botao_continuar_descoberta");
 

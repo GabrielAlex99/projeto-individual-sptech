@@ -5,6 +5,7 @@
 
 const database = require("../database/config");
 
+// Origem/destino: usado pelo controller para montar a pergunta pública/ativa enviada ao front da descoberta.
 function buscarPerguntaAtivaComAlternativas() {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarPerguntaAtivaComAlternativas()");
 
@@ -33,6 +34,7 @@ function buscarPerguntaAtivaComAlternativas() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: retorna ordem de perguntas ativas para cálculo de progresso no controller.
 function listarPerguntasAtivasOrdenadas() {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function listarPerguntasAtivasOrdenadas()");
 
@@ -50,6 +52,7 @@ function listarPerguntasAtivasOrdenadas() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: recebe id de usuário e retorna próxima pergunta não respondida para a tela descoberta.
 function buscarProximaPerguntaPendenteComAlternativas(idUsuario) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarProximaPerguntaPendenteComAlternativas()");
 
@@ -102,6 +105,7 @@ function buscarPerguntaAtiva() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: valida no banco se alternativa enviada no POST /descoberta/responder pertence à pergunta pendente.
 function buscarAlternativaDaPerguntaAtiva(idAlternativa, idPerguntaAtiva) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarAlternativaDaPerguntaAtiva()");
 
@@ -119,6 +123,7 @@ function buscarAlternativaDaPerguntaAtiva(idAlternativa, idPerguntaAtiva) {
     return database.executar(instrucaoSql, [idAlternativa, idPerguntaAtiva]);
 }
 
+// Origem/destino: checa regra de resposta única por usuário/pergunta antes do INSERT.
 function buscarRespostaPorUsuarioPergunta(idUsuario, idPerguntaAtiva) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarRespostaPorUsuarioPergunta()");
 
@@ -136,6 +141,7 @@ function buscarRespostaPorUsuarioPergunta(idUsuario, idPerguntaAtiva) {
     return database.executar(instrucaoSql, [idUsuario, idPerguntaAtiva]);
 }
 
+// Origem/destino: consulta alternativa já marcada pelo usuário para destacar no front.
 function buscarRespostaDoUsuarioNaPerguntaAtiva(idUsuario) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarRespostaDoUsuarioNaPerguntaAtiva()");
 
@@ -159,6 +165,7 @@ function buscarRespostaDoUsuarioNaPerguntaAtiva(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Origem/destino: agrega pontuações por corrente para construir resultado final da página resultado.html.
 function buscarResultadoDoUsuario(idUsuario) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function buscarResultadoDoUsuario()");
 
@@ -180,6 +187,7 @@ function buscarResultadoDoUsuario(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Origem/destino: consulta total de perguntas ativas usado no cálculo de progresso e conclusão.
 function contarPerguntasAtivas() {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function contarPerguntasAtivas()");
 
@@ -194,6 +202,7 @@ function contarPerguntasAtivas() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: conta progresso do usuário autenticado para decidir próximo passo da descoberta.
 function contarPerguntasAtivasRespondidasDoUsuario(idUsuario) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function contarPerguntasAtivasRespondidasDoUsuario()");
 
@@ -210,6 +219,7 @@ function contarPerguntasAtivasRespondidasDoUsuario(idUsuario) {
     return database.executar(instrucaoSql, [idUsuario]);
 }
 
+// Origem/destino: persiste resposta enviada pela descoberta na tabela resposta_filosofica.
 function registrarResposta(idUsuario, idPerguntaAtiva, idAlternativa) {
     console.log("ACESSEI O DESCOBERTA MODEL \n\n function registrarResposta()");
 

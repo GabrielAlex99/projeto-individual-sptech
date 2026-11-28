@@ -5,6 +5,7 @@
 
 const database = require("../database/config");
 
+// Origem/destino: alimenta gráfico de rosca e lista textual de correntes na dashboard.
 function buscarRespostasPorCorrente() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarRespostasPorCorrente()");
 
@@ -25,6 +26,7 @@ function buscarRespostasPorCorrente() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: alimenta KPI de total de respostas no topo da dashboard.
 function buscarTotalRespostasAtivas() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarTotalRespostasAtivas()");
 
@@ -40,6 +42,7 @@ function buscarTotalRespostasAtivas() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: alimenta KPI de participantes únicos (usuários com ao menos uma resposta ativa).
 function buscarTotalParticipantesAtivos() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarTotalParticipantesAtivos()");
 
@@ -55,6 +58,7 @@ function buscarTotalParticipantesAtivos() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: métrica mantida por compatibilidade de payload (totalConcluintes).
 function buscarTotalParticipantesConcluintes() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarTotalParticipantesConcluintes()");
 
@@ -85,6 +89,7 @@ function buscarTotalParticipantesConcluintes() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: base para lista textual P1..Pn e eixo do gráfico por pergunta.
 function buscarProgressoRespostasPorPerguntaAtiva() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarProgressoRespostasPorPerguntaAtiva()");
 
@@ -106,6 +111,7 @@ function buscarProgressoRespostasPorPerguntaAtiva() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: base do gráfico de barras empilhadas (corrente x pergunta).
 function buscarDistribuicaoCorrentesPorPerguntaAtiva() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarDistribuicaoCorrentesPorPerguntaAtiva()");
 
@@ -134,6 +140,7 @@ function buscarDistribuicaoCorrentesPorPerguntaAtiva() {
     return database.executar(instrucaoSql);
 }
 
+// Origem/destino: alimenta KPI de reflexões registradas no Diário.
 function buscarTotalReflexoesDiario() {
     console.log("ACESSEI O DASHBOARD MODEL \n\n function buscarTotalReflexoesDiario()");
 

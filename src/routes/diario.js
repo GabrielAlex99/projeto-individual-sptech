@@ -7,6 +7,11 @@ const express = require("express");
 const diarioController = require("../controllers/diarioController");
 const autenticacao = require("../middlewares/autenticacao");
 
+/*
+  Bloco de roteamento do diário:
+  - origem: requisições da página public/diario.html;
+  - destino: diarioController, que valida sessão/dados e chama diarioModel (tabela diario).
+*/
 const router = express.Router();
 
 // Wrapper simples para evitar rejeições assíncronas sem tratamento no Express 4.
@@ -34,4 +39,5 @@ router.post("/publicar", executarAsyncSeguro(diarioController.publicar));
 // Exclui uma reflexão específica do usuário.
 router.delete("/deletar/:idDiario", executarAsyncSeguro(diarioController.deletar));
 
+// Exporta as rotas do diário para registro no app.js.
 module.exports = router;

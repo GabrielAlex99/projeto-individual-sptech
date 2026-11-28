@@ -9,6 +9,14 @@
   5) inicialização.
 */
 
+/*
+  Mapa de dados deste arquivo:
+  - Origem (API): GET /dashboard/metricas (JSON com KPIs, distribuição por corrente e progresso por pergunta).
+  - Processamento: normalização de tipos, ordenação de perguntas e montagem de datasets para Chart.js.
+  - Destino (tela): KPI cards, listas textuais (#metricas_textuais e #progresso_perguntas_textual)
+    e canvases #graficoTemas / #graficoProgressoPerguntas.
+*/
+
 // Estados de carregamento/renderização da dashboard.
 let chartDisponivelDashboard = false;
 let chartCarregamentoDashboardConcluido = false;
@@ -27,11 +35,13 @@ const CORES_CORRENTES_DASHBOARD = {
 const ORDEM_CORRENTES_DASHBOARD = ["Estoicismo", "Existencialismo", "Utilitarismo", "Racionalismo"];
 
 // Verifica se a página atual contém os elementos da dashboard.
+// Origem/destino: protege execução em páginas sem dashboard, evitando acessar elementos inexistentes.
 function paginaDashboardAtiva() {
   return Boolean(document.getElementById("status_dashboard"));
 }
 
 // Atualiza mensagem principal de status da dashboard.
+// Origem/destino: mensagens de carregamento/erro/sucesso são exibidas em #status_dashboard.
 function atualizarStatusDashboard(mensagem) {
   const statusDashboard = document.getElementById("status_dashboard");
 
@@ -41,12 +51,14 @@ function atualizarStatusDashboard(mensagem) {
 }
 
 // Formata quantidade com singular/plural correto para "resposta/respostas".
+// Origem/destino: padroniza texto mostrado nas listas e tooltips do gráfico.
 function formatarQuantidadeRespostas(totalRespostas) {
   const total = Number(totalRespostas) || 0;
   return total === 1 ? "1 resposta" : `${total} respostas`;
 }
 
 // Ordena as perguntas ativas por ordem de exibição para manter sequência P1 -> P5.
+// Origem/destino: organiza dados vindos da API antes da renderização de lista e gráfico.
 function ordenarProgressoPerguntas(progressoPorPergunta) {
   if (!Array.isArray(progressoPorPergunta)) {
     return [];
@@ -60,6 +72,7 @@ function ordenarProgressoPerguntas(progressoPorPergunta) {
 }
 
 // Normaliza nome de corrente para evitar divergência por maiúsculas, acentos e espaços.
+// Origem/destino: ajusta rótulos vindos do backend para casar com as chaves de cores/datasets do front.
 function normalizarCorrenteDashboard(corrente) {
   const textoCorrente = String(corrente || "")
     .trim()

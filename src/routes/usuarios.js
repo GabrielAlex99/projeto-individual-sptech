@@ -6,6 +6,11 @@
 const express = require("express");
 const usuarioController = require("../controllers/usuarioController");
 
+/*
+  Bloco de roteamento de usuários:
+  - origem: requisições HTTP vindas do front (login/cadastro/sessão/logout);
+  - destino: funções do usuarioController, que validam dados e acessam usuarioModel.
+*/
 const router = express.Router();
 
 // Wrapper simples para evitar rejeições assíncronas sem tratamento no Express 4.
@@ -33,4 +38,5 @@ router.get("/sessao", executarAsyncSeguro(usuarioController.verificarSessao));
 // Encerramento da sessão (logout).
 router.post("/sair", executarAsyncSeguro(usuarioController.encerrarSessao));
 
+// Exporta as rotas de usuários para montagem no app.js.
 module.exports = router;
