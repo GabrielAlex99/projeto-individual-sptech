@@ -597,6 +597,11 @@ body > .card h1 {
   font-style: italic;
 }
 
+body.pagina-login main.card > .citacao,
+body.pagina-cadastro main.card > .subtitulo {
+  margin-bottom: 14px;
+}
+
 .campo {
   margin-bottom: 14px;
 }

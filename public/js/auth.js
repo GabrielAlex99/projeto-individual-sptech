@@ -318,9 +318,18 @@ function atualizarFeedbackSenhaCadastro() {
     return;
   }
 
-  const nivelSenha = calcularNivelForcaSenha(senhaInput.value);
-  forcaSenhaStatus.textContent = `Força da senha: ${nivelSenha.texto}`;
-  forcaSenhaStatus.className = `senha-feedback ${nivelSenha.classe}`;
+  if (!senhaInput.value) {
+    forcaSenhaStatus.textContent = "";
+    forcaSenhaStatus.className = "senha-feedback";
+    forcaSenhaStatus.style.display = "none";
+    forcaSenhaStatus.setAttribute("aria-hidden", "true");
+  } else {
+    const nivelSenha = calcularNivelForcaSenha(senhaInput.value);
+    forcaSenhaStatus.textContent = `Força da senha: ${nivelSenha.texto}`;
+    forcaSenhaStatus.className = `senha-feedback ${nivelSenha.classe}`;
+    forcaSenhaStatus.style.display = "block";
+    forcaSenhaStatus.setAttribute("aria-hidden", "false");
+  }
 
   if (!confirmacaoSenhaInput.value) {
     confirmacaoSenhaStatus.textContent = "";

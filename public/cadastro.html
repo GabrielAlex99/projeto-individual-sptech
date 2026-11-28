@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./css/global.css">
 </head>
 
-<body class="pagina-com-navbar">
+<body class="pagina-com-navbar pagina-cadastro">
   <header class="barra-navegacao">
     <a class="marca-navegacao" href="index.html">PROJETO FILOSOFIA</a>
     <nav class="links-navegacao">
@@ -27,11 +27,6 @@
   <main class="card reveal">
     <h1>Cadastro</h1>
     <p class="subtitulo">Dê o primeiro passo na sua jornada filosófica.</p>
-    <ul class="icones-identidade">
-      <li><img src="./assets/imgs/icone-cadastro.svg" alt="Ícone de cadastro">Início de percurso</li>
-      <li><img src="./assets/imgs/icone-maos.svg" alt="Ícone de escolha">Primeiras escolhas</li>
-      <li><img src="./assets/imgs/icone-balanca.svg" alt="Ícone de equilíbrio">Base para equilíbrio</li>
-    </ul>
 
     <div class="card_erro" id="cardErro" role="alert" aria-live="assertive">
       <span id="mensagem_erro"></span>
@@ -48,7 +43,7 @@
     <div class="campo">
       <span>Senha:</span>
       <input id="senha_input" type="password" placeholder="******" />
-      <p id="forca_senha_status" class="senha-feedback" role="status" aria-live="polite">Força da senha: --</p>
+      <p id="forca_senha_status" class="senha-feedback" role="status" aria-live="polite" style="display: none;" aria-hidden="true">Força da senha: --</p>
     </div>
     <div class="campo">
       <span>Confirmação de Senha:</span>
