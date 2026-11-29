@@ -152,6 +152,16 @@ async function autenticar(req, res) {
       email: usuario.email,
     };
 
+    // Garante persistência da sessão antes de responder o login.
+    await new Promise(function (resolve, reject) {
+      req.session.save(function (erroSessao) {
+        if (erroSessao) {
+          return reject(erroSessao);
+        }
+        return resolve();
+      });
+    });
+
     return res.json({
       id: usuario.id,
       email: usuario.email,

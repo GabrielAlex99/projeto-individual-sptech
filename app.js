@@ -4,8 +4,8 @@
   Aqui configuramos ambiente, middlewares, sessão, rotas e inicialização do servidor.
 */
 
-// const ambienteProcesso = "producao";
-const ambienteProcesso = "desenvolvimento";
+const ambienteProcesso = "producao";
+//const ambienteProcesso = "desenvolvimento";
 const caminhoEnv = ambienteProcesso === "producao" ? ".env" : ".env.dev";
 
 // Carrega variáveis de ambiente de acordo com o contexto (local ou produção).
@@ -24,9 +24,19 @@ const descobertaRouter = require("./src/routes/descoberta");
 const dashboardRouter = require("./src/routes/dashboard");
 
 // Define configurações base do servidor.
-const portaApp = Number(process.env.APP_PORT) || 3333;
+const portaApp = Number(process.env.APP_PORT);
 const hostApp = process.env.APP_HOST || "localhost";
 const sessionSecret = process.env.SESSION_SECRET;
+const ambienteRuntime = process.env.AMBIENTE_PROCESSO || ambienteProcesso;
+const cookieSecureConfigurado = process.env.SESSION_COOKIE_SECURE;
+const cookieSecure =
+  cookieSecureConfigurado === "true"
+    ? true
+    : cookieSecureConfigurado === "false"
+      ? false
+      : ambienteRuntime === "producao"
+        ? "auto"
+        : false;
 
 const app = express();
 
@@ -37,7 +47,7 @@ if (!sessionSecret) {
 }
 
 // Em produção, informa ao Express que existe proxy na frente da aplicação.
-if (process.env.AMBIENTE_PROCESSO === "producao") {
+if (ambienteRuntime === "producao") {
   app.set("trust proxy", 1);
 }
 
@@ -59,10 +69,11 @@ app.use(
     secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
+    proxy: ambienteRuntime === "producao",
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.AMBIENTE_PROCESSO === "producao",
+      secure: cookieSecure,
       maxAge: 1000 * 60 * 60 * 2, // 2 horas
     },
   })
